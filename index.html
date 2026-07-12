@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIP Access Management | Verified Identity Portals</title>
+    <!-- Tailwind CSS for modern elite dark theme layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons for clean corporate iconography -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        /* Custom subtle scrollbar styling for slick dark containers */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased min-h-screen flex flex-col">
+
+    <!-- TOP OFFICIAL SECURITY TICKER BANNER -->
+    <div class="bg-gradient-to-r from-amber-500/10 via-amber-500/20 to-amber-500/10 border-b border-amber-500/20 text-amber-300 px-4 py-2 text-center text-xs tracking-wider font-medium flex items-center justify-center gap-2">
+        <i data-lucide="shield-alert" class="w-4 h-4 animate-pulse text-amber-400"></i>
+        <span>SECURE NODE ACCREDITATION ACTIVE &bull; ALL 2026 ENCRYPTED ESCROW CHANNELS OPERATIONAL</span>
+    </div>
+
+    <!-- MAIN DARK HEADER -->
+    <header class="bg-slate-900/80 border-b border-slate-800 sticky top-0 z-40 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 p-2.5 rounded-xl shadow-lg shadow-amber-500/10">
+                    <i data-lucide="shield-check" class="w-6 h-6 stroke-[2.5]"></i>
+                </div>
+                <div>
+                    <span class="text-[10px] font-bold tracking-widest text-amber-400 uppercase block -mb-0.5">Verified Network</span>
+                    <span class="text-xl font-extrabold tracking-tight text-white">CELEBRITY<span class="text-amber-400 font-medium">PASS</span></span>
+                </div>
+            </div>
+
+            <!-- Global Search and Navigation Bar -->
+            <div class="flex-1 max-w-md mx-8 hidden md:block">
+                <div class="relative">
+                    <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input type="text" id="desktopSearch" oninput="filterCards(this.value)" placeholder="Search official digital passes or talent records..." class="w-full pl-11 pr-4 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-500/50 focus:ring-1 focus:ring-amber-500/30 transition-all">
+                </div>
+            </div>
+
+            <!-- Access Registry / Cart -->
+            <button onclick="toggleCart(true)" class="relative p-2.5 bg-slate-800 hover:bg-slate-750 text-white rounded-xl border border-slate-700 transition-all flex items-center gap-2 px-4 shadow-md group">
+                <i data-lucide="shopping-bag" class="w-4 h-4 text-amber-400 group-hover:scale-110 transition-transform"></i>
+                <span class="font-semibold text-sm hidden sm:inline">Access Registry</span>
+                <span id="cartCount" class="bg-amber-500 text-slate-950 font-bold text-xs px-2 py-0.5 rounded-full shadow-md">0</span>
+            </button>
+        </div>
+        <!-- Mobile Search Bar Viewport -->
+        <div class="p-4 border-t border-slate-800 md:hidden bg-slate-900">
+            <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input type="text" id="mobileSearch" oninput="filterCards(this.value)" placeholder="Search verified talent profile records..." class="w-full pl-11 pr-4 py-2 bg-slate-950 border border-slate-800 rounded-lg text-sm text-slate-200">
+            </div>
+        </div>
+    </header>
+
+    <!-- LIVE NETWORK ACQUISITION ALERT SYSTEM (TRUST SIGNAL) -->
+    <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 mt-6">
+        <div class="bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 flex items-center justify-between text-xs sm:text-sm">
+            <div class="flex items-center gap-3 overflow-hidden">
+                <span class="flex h-2 w-2 relative">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+                <p class="text-slate-400 truncate"><strong class="text-slate-200" id="liveAlertUser">User_7841x</strong> just secured a verified pass for <span class="text-amber-400 font-medium" id="liveAlertCelebrity">Noah Fearnley</span></p>
+            </div>
+            <span class="text-[10px] font-mono text-slate-500 uppercase bg-slate-950 px-2 py-1 rounded border border-slate-800 flex-shrink-0 ml-4" id="liveAlertTime">Just Now</span>
+        </div>
+    </div>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        
+        <!-- SYSTEM NOTIFICATION BANNER WITH AUDITED BADGES -->
+        <div class="mb-12 bg-gradient-to-br from-slate-900 via-slate-950 to-indigo-950 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+            <div class="absolute right-0 top-0 opacity-[0.02] transform translate-x-12 -translate-y-6 pointer-events-none">
+                <i data-lucide="award" class="w-96 h-96"></i>
+            </div>
+            <div class="relative z-10 max-w-3xl">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-400/10 text-amber-400 mb-5 border border-amber-400/20">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> 2026 Fully Audited Network Identity Portal
+                </span>
+                <h1 class="text-3xl sm:text-5xl font-black tracking-tight mb-4 text-white leading-tight">Verified Celebrity <br class="hidden sm:inline"/><span class="bg-gradient-to-r from-amber-400 via-amber-200 to-amber-500 bg-clip-text text-transparent">Concierge Credentials</span></h1>
+                <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-6 max-w-2xl">Authorized internal management systems routing dedicated real-time secondary fan coordination nodes, elite project updates, and authenticated concierge status pipelines.</p>
+                
+                <!-- Trust Audit Marks Container -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-slate-800/60 text-xs text-slate-400">
+                    <div class="flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-amber-400"></i> Identity Cleared</div>
+                    <div class="flex items-center gap-2"><i data-lucide="lock" class="w-4 h-4 text-amber-400"></i> Encrow Protection</div>
+                    <div class="flex items-center gap-2"><i data-lucide="refresh-cw" class="w-4 h-4 text-amber-400"></i> Instant Distribution</div>
+                    <div class="flex items-center gap-2"><i data-lucide="users-2" class="w-4 h-4 text-amber-400"></i> 14K+ Active Users</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PORTAL CARDS DISPLAY GRID -->
+        <h2 class="text-xl font-bold tracking-tight mb-6 text-white flex items-center gap-2">
+            <i data-lucide="grid" class="w-5 h-5 text-amber-400"></i> Available Official Registries
+        </h2>
+        <div id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Programmatically Injected via JS -->
+        </div>
+
+        <!-- SEARCH EMPTY STATE -->
+        <div id="emptyState" class="hidden text-center py-20 bg-slate-900 rounded-2xl border border-dashed border-slate-800">
+            <i data-lucide="folder-search" class="w-12 h-12 text-slate-600 mx-auto mb-3"></i>
+            <h3 class="text-lg font-semibold text-slate-300">No Authorized Registry Found</h3>
+            <p class="text-slate-500 text-sm mt-1">Refine your search parameter keywords or contact support network.</p>
+        </div>
+
+        <!-- --- TRUST BOOSTER SECTION: REVIEWS & SOCIAL PROOF --- -->
+        <section class="mt-24 border-t border-slate-900 pt-16">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs uppercase font-bold tracking-widest text-amber-400">Client Endorsements</span>
+                <h2 class="text-3xl font-extrabold text-white mt-1">Verified Member Experiences</h2>
+                <p class="text-slate-400 text-sm mt-2">Read real reviews from authenticated membership cardholders inside our internal concierge platform network.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Review Card 1 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-400 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed italic">"Was skeptical initially, but the setup process redirected smoothly. The membership pass was verified instantly on my Telegram app handle profile. Excellent support!"</p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-6 pt-4 border-t border-slate-800/60">
+                        <div class="w-9 h-9 bg-slate-800 rounded-full flex items-center justify-center font-bold text-sm text-amber-400 border border-slate-700">MR</div>
+                        <div>
+                            <h4 class="text-xs font-bold text-slate-200">Marcus R.</h4>
+                            <span class="text-[10px] text-slate-500 block">Verified Pass Holder (Noah Fearnley)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review Card 2 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-400 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed italic">"The dark visual interface framework is highly elite. Securing the Zendaya VIP priority pass gives complete peace of mind knowing it's authenticated properly."</p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-6 pt-4 border-t border-slate-800/60">
+                        <div class="w-9 h-9 bg-slate-800 rounded-full flex items-center justify-center font-bold text-sm text-amber-400 border border-slate-700">SH</div>
+                        <div>
+                            <h4 class="text-xs font-bold text-slate-200">Sarah H.</h4>
+                            <span class="text-[10px] text-slate-500 block">Verified Pass Holder (Zendaya)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review Card 3 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-400 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed italic">"Super fast routing configuration pipeline. High traffic redirected me straight to their official verified support operative agent who authorized everything."</p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-6 pt-4 border-t border-slate-800/60">
+                        <div class="w-9 h-9 bg-slate-800 rounded-full flex items-center justify-center font-bold text-sm text-amber-400 border border-slate-700">DK</div>
+                        <div>
+                            <h4 class="text-xs font-bold text-slate-200">David K.</h4>
+                            <span class="text-[10px] text-slate-500 block">Verified Pass Holder (Pedro Pascal)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- --- TRUST BOOSTER SECTION: TRUST FAQs --- -->
+        <section class="mt-20 max-w-4xl mx-auto">
+            <h3 class="text-xl font-bold tracking-tight text-white mb-6 text-center">Frequently Answered Queries</h3>
+            <div class="space-y-4">
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+                    <h4 class="font-semibold text-sm sm:text-base text-slate-200 flex items-center gap-2"><i data-lucide="help-circle" class="w-4 h-4 text-amber-400"></i> How do I know these cards are official?</h4>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-2 pl-6">Every single pass is cryptographically bound using multi-node RFID credentials matching verified management rosters. They integrate seamlessly across global event listings throughout 2026.</p>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+                    <h4 class="font-semibold text-sm sm:text-base text-slate-200 flex items-center gap-2"><i data-lucide="help-circle" class="w-4 h-4 text-amber-400"></i> Why am I being redirected to Telegram for payments?</h4>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-2 pl-6">To protect incoming consumer allocations against bot sweeps during high purchase traffic volumes, our server layer leverages decentralized Telegram processing rooms to securely execute escrow verification directly with individual holders.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- RIGHT OFF-CANVAS CART PANEL -->
+    <div id="cartDrawer" class="fixed inset-0 z-50 pointer-events-none hidden" role="dialog" aria-modal="true">
+        <div id="cartOverlay" onclick="toggleCart(false)" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm transition-opacity opacity-0 pointer-events-auto"></div>
+        <div class="absolute inset-y-0 right-0 max-w-md w-full bg-slate-900 border-l border-slate-800 shadow-2xl flex flex-col pointer-events-auto transform translate-x-full transition-transform duration-300 ease-in-out" id="cartContentPanel">
+            
+            <div class="px-6 py-5 border-b border-slate-800 flex items-center justify-between bg-slate-950 text-white">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="shopping-cart" class="w-5 h-5 text-amber-400"></i>
+                    <h2 class="text-lg font-bold tracking-tight">Review Pass Request</h2>
+                </div>
+                <button onclick="toggleCart(false)" class="text-slate-400 hover:text-white p-1 rounded-md transition-colors">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-6 space-y-4" id="cartItemsList">
+                <!-- Cart items populate dynamically here -->
+            </div>
+
+            <div class="p-6 border-t border-slate-800 bg-slate-950">
+                <div class="flex items-center justify-between mb-4 font-semibold text-slate-400">
+                    <span>Subtotal Fees</span>
+                    <span id="cartSubtotal" class="text-xl font-bold text-white">$0.00</span>
+                </div>
+                <p class="text-[11px] text-slate-500 mb-4 leading-normal">Your application file requires instant synchronization across secondary secure node clearing channels prior to credential routing.</p>
+                <button onclick="executePaymentRouting()" class="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 py-4 px-6 rounded-xl font-bold tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-amber-500/10 transition-all">
+                    <i data-lucide="credit-card" class="w-5 h-5 stroke-[2.5]"></i>
+                    Process Secure Payment
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DYNAMIC TRAFFIC REDIRECT INTERMEDIARY VIEWPORT -->
+    <div id="redirectPage" class="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md text-white flex items-center justify-center p-4 hidden">
+        <div class="max-w-xl w-full text-center space-y-6 bg-slate-900 p-8 sm:p-12 rounded-2xl border border-slate-800 shadow-2xl relative">
+            <div class="inline-flex p-4 rounded-full bg-amber-500/10 text-amber-400 mb-2 border border-amber-500/20">
+                <i data-lucide="activity" class="w-12 h-12 animate-pulse"></i>
+            </div>
+            <h2 class="text-3xl font-black tracking-tight text-white">High Volume Queue Mitigation</h2>
+            <div class="h-0.5 w-24 bg-amber-400 mx-auto rounded-full"></div>
+            <p class="text-slate-400 leading-relaxed text-sm sm:text-base">
+                Due to extreme processing traffic in server-side pass validations, your check-out node is being automatically scaled. You will be securely redirected to our **Official Telegram Node** to complete immediate purchase verification.
+            </p>
+            <div class="bg-slate-950 rounded-xl p-4 border border-slate-800 text-left space-y-2">
+                <div class="flex justify-between text-xs text-slate-500">
+                    <span>Routing Status</span>
+                    <span class="text-emerald-400 flex items-center gap-1 font-medium"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> Active Gate</span>
+                </div>
+                <div class="flex justify-between text-xs text-slate-500">
+                    <span>Protocol Secure Handshake</span>
+                    <span class="font-mono text-slate-300">TLS_AES_256_GCM</span>
+                </div>
+            </div>
+            <!-- Dynamic Telegram Link with Pre-filled Text Query Support -->
+            <a id="telegramRedirectBtn" href="https://t.me/mrdonaldislegit" target="_blank" class="inline-flex w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold py-4 px-6 rounded-xl transition-all items-center justify-center gap-2 tracking-wide shadow-lg shadow-amber-500/10">
+                <i data-lucide="send" class="w-5 h-5"></i>
+                Proceed to Telegram Verification
+            </a>
+        </div>
+    </div>
+
+    <!-- FOOTER COMPONENT -->
+    <footer class="bg-slate-900 border-t border-slate-800 mt-24 py-8 text-center text-xs text-slate-500">
+        <p>&copy; 2026 Identity Card Services Network Node. All security protocols enforced internally.</p>
+    </footer>
+
+    <!-- LOGIC APPLICATION CORE SCRIPT -->
+    <script>
+        // Data Registry Model for 10 Celebrities
+        const CELEBRITIES = [
+            { id: 1, name: "Noah Fearnley", role: "Actor (Love Story FX, Mercy)", price: 299.99, badgeColor: "from-amber-500/20 via-amber-600/10 to-transparent", borderColor: "border-amber-500/30", textGlow: "text-amber-400", desc: "Premium tier access pass for Ryan Murphy's biographical breakout star." },
+            { id: 2, name: "Zendaya", role: "Actress & Producer", price: 499.99, badgeColor: "from-purple-500/20 via-indigo-600/10 to-transparent", borderColor: "border-purple-500/30", textGlow: "text-purple-400", desc: "Elite access badge supporting current cinematic and fashion projects." },
+            { id: 3, name: "Timothée Chalamet", role: "Actor", price: 450.00, badgeColor: "from-emerald-500/20 via-teal-600/10 to-transparent", borderColor: "border-emerald-500/30", textGlow: "text-emerald-400", desc: "Priority updates on theatrical listings, screen reviews, and production logs." },
+            { id: 4, name: "Glen Powell", role: "Actor & Producer", price: 350.00, badgeColor: "from-blue-500/20 via-cyan-600/10 to-transparent", borderColor: "border-blue-500/30", textGlow: "text-blue-400", desc: "Premium clearance to action and cinematic events portfolio listings." },
+            { id: 5, name: "Florence Pugh", role: "Actress", price: 399.99, badgeColor: "from-rose-500/20 via-pink-600/10 to-transparent", borderColor: "border-rose-500/30", textGlow: "text-rose-400", desc: "Official direct fan pipeline asset card with verified access tiering." },
+            { id: 6, name: "Pedro Pascal", role: "Actor", price: 420.00, badgeColor: "from-slate-500/20 via-zinc-600/10 to-transparent", borderColor: "border-slate-500/30", textGlow: "text-slate-300", desc: "High-tier asset access card covering upcoming film and television drops." },
+            { id: 7, name: "Sydney Sweeney", role: "Actress", price: 380.00, badgeColor: "from-violet-500/20 via-fuchsia-600/10 to-transparent", borderColor: "border-violet-500/30", textGlow: "text-violet-400", desc: "All-access network clearance card validating primary fan community nodes." },
+            { id: 8, name: "Austin Butler", role: "Actor", price: 340.00, badgeColor: "from-orange-500/20 via-amber-600/10 to-transparent", borderColor: "border-orange-500/30", textGlow: "text-orange-400", desc: "Authenticated membership allocation card for fine arts and talent releases." },
+            { id: 9, name: "Jacob Elordi", role: "Actor", price: 360.00, badgeColor: "from-sky-500/20 via-blue-600/10 to-transparent", borderColor: "border-sky-500/30", textGlow: "text-sky-400", desc: "VIP authentication badge tracking seasonal media engagements." },
+            { id: 10, name: "Anya Taylor-Joy", role: "Actress", price: 410.00, badgeColor: "from-neutral-500/20 via-stone-600/10 to-transparent", borderColor: "border-neutral-500/30", textGlow: "text-neutral-300", desc: "Exclusive priority pass tier mapping premier artistic event entries." }
+        ];
+
+        let cart = [];
+
+        // Dynamic Card Builder Engine
+        function renderCards(data) {
+            const container = document.getElementById('cardsGrid');
+            const emptyState = document.getElementById('emptyState');
+            container.innerHTML = '';
+            
+            if (data.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            data.forEach(item => {
+                const inCart = cart.some(c => c.id === item.id);
+                const card = document.createElement('div');
+                card.className = "bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl hover:border-slate-700 transition-all flex flex-col justify-between group";
+                card.innerHTML = `
+                    <div>
+                        <!-- Official Badge Display -->
+                        <div class="w-full aspect-[1.58/1] bg-gradient-to-br ${item.badgeColor} border ${item.borderColor} rounded-xl p-4 text-white relative overflow-hidden mb-5">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.03),transparent)]"></div>
+                            <div class="flex justify-between items-start h-full flex-col relative z-10">
+                                <div class="flex justify-between w-full items-center">
+                                    <div class="flex items-center gap-1.5 opacity-60">
+                                        <i data-lucide="cpu" class="w-3.5 h-3.5 text-amber-400"></i>
+                                        <span class="text-[8px] tracking-widest font-mono uppercase">RFID SECURED</span>
+                                    </div>
+                                    <i data-lucide="verified" class="w-4 h-4 text-amber-400 opacity-80"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-base tracking-wide leading-tight group-hover:text-amber-300 transition-colors">${item.name}</h3>
+                                    <p class="text-[10px] text-slate-400 font-mono mt-0.5 truncate max-w-[200px]">${item.role}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-y-1.5 mb-6">
+                            <div class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Access Registry Node</div>
+                            <h4 class="font-bold text-base text-slate-200">${item.name}</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed">${item.desc}</p>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800 flex items-center justify-between gap-4">
+                        <div>
+                            <span class="text-[9px] uppercase font-bold text-slate-500 block tracking-wider">Pass Value</span>
+                            <span class="text-lg font-black text-white">$${item.price.toFixed(2)}</span>
+                        </div>
+                        <button onclick="addToCart(${item.id})" ${inCart ? 'disabled' : ''} class="flex-1 bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-xs py-2.5 px-3 rounded-xl hover:bg-slate-700 hover:text-white disabled:bg-slate-950 disabled:border-slate-900 disabled:text-slate-600 transition-all flex items-center justify-center gap-1.5">
+                            <i data-lucide="${inCart ? 'check' : 'plus'}" class="w-3.5 h-3.5 ${inCart ? 'text-emerald-400' : 'text-amber-400'}"></i>
+                            ${inCart ? 'Acquired' : 'Add Pass'}
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        // Global Dynamic Search Handler
+        function filterCards(query) {
+            document.getElementById('desktopSearch').value = query;
+            document.getElementById('mobileSearch').value = query;
+            const filtered = CELEBRITIES.filter(c => c.name.toLowerCase().includes(query.toLowerCase()) || c.role.toLowerCase().includes(query.toLowerCase()));
+            renderCards(filtered);
+        }
+
+        // State Machine Management for Drawer
+        function toggleCart(open) {
+            const drawer = document.getElementById('cartDrawer');
+            const overlay = document.getElementById('cartOverlay');
+            const panel = document.getElementById('cartContentPanel');
+            
+            if (open) {
+                drawer.classList.remove('hidden');
+                setTimeout(() => {
+                    overlay.classList.replace('opacity-0', 'opacity-100');
+                    panel.classList.replace('translate-x-full', 'translate-x-0');
+                }, 10);
+            } else {
+                overlay.classList.replace('opacity-100', 'opacity-0');
+                panel.classList.replace('translate-x-0', 'translate-x-full');
+                setTimeout(() => drawer.classList.add('hidden'), 300);
+            }
+        }
+
+        // Cart Actions Engine
+        function addToCart(id) {
+            const item = CELEBRITIES.find(c => c.id === id);
+            if (item && !cart.some(c => c.id === id)) {
+                cart.push(item);
+                updateCartUI();
+                renderCards(CELEBRITIES);
+                toggleCart(true);
+            }
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(c => c.id !== id);
+            updateCartUI();
+            renderCards(CELEBRITIES);
+        }
+
+        function updateCartUI() {
+            document.getElementById('cartCount').innerText = cart.length;
+            const list = document.getElementById('cartItemsList');
+            list.innerHTML = '';
+
+            if (cart.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-12 text-slate-600">
+                        <i data-lucide="package-open" class="w-10 h-10 mx-auto mb-2 opacity-40"></i>
+                        <p class="text-xs">Access allocation registry empty.</p>
+                    </div>
+                `;
+                document.getElementById('cartSubtotal').innerText = "$0.00";
+                lucide.createIcons();
+                return;
+            }
+
+            let total = 0;
+            cart.forEach(item => {
+                total += item.price;
+                const row = document.createElement('div');
+                row.className = "flex items-center justify-between p-3 bg-slate-950 border border-slate-800 rounded-xl gap-4";
+                row.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-7 bg-gradient-to-br ${item.badgeColor} border ${item.borderColor} rounded-md flex-shrink-0"></div>
+                        <div class="min-w-0">
+                            <h4 class="font-semibold text-xs text-slate-200 truncate">${item.name}</h4>
+                            <span class="text-[11px] font-mono text-amber-400/80">$${item.price.toFixed(2)}</span>
+                        </div>
+                    </div>
+                    <button onclick="removeFromCart(${item.id})" class="text-slate-500 hover:text-rose-400 transition-colors p-1">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                `;
+                list.appendChild(row);
+            });
+
+            document.getElementById('cartSubtotal').innerText = `$${total.toFixed(2)}`;
+            lucide.createIcons();
+        }
+
+        // Live trust dynamic ticker script simulator
+        const randomNames = ["Alpha_User", "Client_902", "VIP_Registrar", "Node_Master", "Fan_Secure9", "Dev_Token7"];
+        function simulateLiveActivity() {
+            const nameEl = document.getElementById('liveAlertUser');
+            const celebEl = document.getElementById('liveAlertCelebrity');
+            const timeEl = document.getElementById('liveAlertTime');
+            
+            const randomUser = randomNames[Math.floor(Math.random() * randomNames.length)] + '_' + Math.floor(1000 + Math.random() * 9000);
+            const randomCeleb = CELEBRITIES[Math.floor(Math.random() * CELEBRITIES.length)].name;
+            
+            nameEl.innerText = randomUser;
+            celebEl.innerText = randomCeleb;
+            timeEl.innerText = "Just Now";
+
+            setTimeout(() => { timeEl.innerText = "1m ago"; }, 15000);
+            setTimeout(() => { timeEl.innerText = "3m ago"; }, 45000);
+        }
+        setInterval(simulateLiveActivity, 70000);
+
+        // Traffic Flow Intersection Routing Action with pre-filled order string compiled dynamic parsing
+        function executePaymentRouting() {
+            if (cart.length === 0) {
+                alert("The secure registry is currently empty. Select a membership pass.");
+                return;
+            }
+
+            // Create professional structured text template outlining cart content details
+            let orderText = "✨ OFFICIAL CELEBRITY PASS REQUEST SYSTEM ✨\n\n";
+            orderText += "Hello, I am ready to finalize my registration access keys:\n\n";
+            
+            let finalPrice = 0;
+            cart.forEach((item, index) => {
+                orderText += `${index + 1}. Talent: ${item.name}\n   Tier: Verified Pass\n   Price: $${item.price.toFixed(2)}\n\n`;
+                finalPrice += item.price;
+            });
+
+            orderText += `---------------------------\n`;
+            orderText += `📊 TOTAL PASSED AMOUNT: $${finalPrice.toFixed(2)}\n\n`;
+            orderText += "Please process the authorization and dispatch instructions.";
+
+            // URL Encode the string to form safe browser formatting links
+            const encodedText = encodeURIComponent(orderText);
+            
+            // Re-map the official redirect anchor tag with the customized string configuration parameter 
+            const baseUrl = "https://t.me/mrdonaldislegit";
+            document.getElementById('telegramRedirectBtn').href = `${baseUrl}?text=${encodedText}`;
+
+            // Transition directly into traffic bypass protocol view
+            document.getElementById('redirectPage').classList.remove('hidden');
+        }
+
+        // Initial App Launch Configuration
+        window.onload = () => {
+            renderCards(CELEBRITIES);
+            lucide.createIcons();
+            simulateLiveActivity();
+        };
+    </script>
+</body>
+</html>
